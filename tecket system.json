@@ -1,0 +1,387 @@
+{
+  "name": "tecket system",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Almagmo3a-Network",
+        "formDescription": "    ticket system by \n                ENG / shady salah elhewan ( CEO )\n                                01093222934",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "your name ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "your mobile ",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Remote Application use ",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Anydesk "
+                  },
+                  {
+                    "option": "Teamviewr"
+                  },
+                  {
+                    "option": "Rustdesk"
+                  },
+                  {
+                    "option": "VNC"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "remote application  ID ",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "service type ",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "networking "
+                  },
+                  {
+                    "option": "server installation "
+                  },
+                  {
+                    "option": "printer maintenance "
+                  },
+                  {
+                    "option": "consultant Technical"
+                  },
+                  {
+                    "option": "camera system (CCTV )"
+                  },
+                  {
+                    "option": "technical visit"
+                  },
+                  {
+                    "option": "software issue "
+                  },
+                  {
+                    "option": "install or delete program "
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your Mail Account ",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "problem Explain ",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "your location",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "problem photo",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -640,
+        -480
+      ],
+      "id": "234e7996-49c6-4f43-8d32-3103450da71f",
+      "name": "On form submission",
+      "webhookId": "b082e350-424a-4ad2-b140-386780f0f3b8",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "sendTo": "shady.salah.elhewan@gmail.com",
+        "subject": "=new ticket {{ $json['your name '] }}",
+        "emailType": "text",
+        "message": "=Name:- {{ $json['your name '] }}\nyour mobile:- {{ $json['your mobile '] }}\nRemote Application use:- {{ $('On form submission').item.json['Remote Application use '] }}\nremote application  ID :- {{ $json['remote application  ID '] }}\nYour Mail Account :- {{ $('On form submission').item.json['Your Mail Account '] }}\nticket number :-   {{ $json['ticket number '] }}",
+        "options": {
+          "appendAttribution": false,
+          "ccList": "={{ $json['Your Mail Account'] }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -32,
+        -272
+      ],
+      "id": "4dde2580-79a6-47ad-8ea9-1d49dbeec229",
+      "name": "Send a message",
+      "webhookId": "3c78e296-13f7-490c-84ad-0c011867265e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "krHLxqNxFaoSiV5i",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = new Date();\n\nconst year = now.getFullYear();\nconst month = String(now.getMonth() + 1).padStart(2, '0');\nconst day = String(now.getDate()).padStart(2, '0');\n\nconst random = Math.floor(1000 + Math.random() * 9000);\n\nconst ticketNumber = `TKT-${year}${month}${day}-${random}`;\n\nreturn [\n  {\n    json: {\n      ...$json,\n      ticket_number: ticketNumber\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        -288
+      ],
+      "id": "70768a00-b857-4333-875f-ad54163dde30",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1NSw63sLS0wJ9n8EXQuVpGGd7qwkZZgbJh5HK3UyXM6o",
+          "mode": "list",
+          "cachedResultName": "shady",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NSw63sLS0wJ9n8EXQuVpGGd7qwkZZgbJh5HK3UyXM6o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "data tieckt",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NSw63sLS0wJ9n8EXQuVpGGd7qwkZZgbJh5HK3UyXM6o/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "your name ": "={{ $json['your name '] }}",
+            "your mobile ": "={{ $json['your mobile '] }}",
+            "remote aplication use": "={{ $json['Remote Application use '] }}",
+            "remote application  ID ": "={{ $json['remote application  ID '] }}",
+            "service type ": "={{ $json['service type '] }}",
+            "submittedAt": "={{ $json.submittedAt }}",
+            "formMode": "={{ $json.formMode }}",
+            "ticket number ": "={{ $json.ticket_number }}",
+            "Remote Application use": "={{ $json['Remote Application use '] }}",
+            "Your Mail Account": "={{ $json['Your Mail Account '] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "your name ",
+              "displayName": "your name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "your mobile ",
+              "displayName": "your mobile ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "remote aplication use",
+              "displayName": "remote aplication use",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "remote application  ID ",
+              "displayName": "remote application  ID ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service type ",
+              "displayName": "service type ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "formMode",
+              "displayName": "formMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ticket number ",
+              "displayName": "ticket number ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Remote Application use",
+              "displayName": "Remote Application use",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Your Mail Account",
+              "displayName": "Your Mail Account",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -208,
+        -464
+      ],
+      "id": "039631ca-2395-4690-92c5-df0008011609",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4t2331o8COJk2Hra",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "your name ": "mmmmmm",
+          "your mobile ": 1561651650165,
+          "Remote Application use ": "Teamviewr",
+          "remote application  ID ": 15615131213,
+          "service type ": "server installation ",
+          "Your Mail Account ": "s.salah@me-vac.com",
+          "problem Explain ": "hjkhkhhkhkhkkvbbmvm mnvbmn",
+          "your location": "hjgjhgjgjg",
+          "problem photo": null,
+          "submittedAt": "2026-05-25T17:27:52.470-04:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "30f820b6-b043-4bb9-8524-370e2384bd2a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1068c79e34f6f76cda2fd58404da6d42f7da1b763c2803ef0ba4a2b21c4d55ac"
+  },
+  "id": "wh8LHPZewDlo4cMi",
+  "tags": [
+    {
+      "updatedAt": "2026-05-22T19:28:25.335Z",
+      "createdAt": "2026-05-22T19:28:25.335Z",
+      "id": "VdYWSzZSobqzbOdl",
+      "name": "ticketing system"
+    }
+  ]
+}
